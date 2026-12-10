@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>ソフトクリーム巻き</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="ソフトクリーム巻きゲーム画面"></canvas>
+
+  <header id="hud" hidden>
+    <div class="score-box">
+      <span class="label">高さ</span>
+      <strong><span id="height">0.0</span><small>cm</small></strong>
+    </div>
+    <div class="stability-box">
+      <span class="label">ぐらつき</span>
+      <div class="meter" aria-hidden="true"><div id="stability-fill"></div></div>
+    </div>
+  </header>
+
+  <section id="panel">
+    <div class="panel-card">
+      <p class="eyebrow">ジャイロ操作ゲーム</p>
+      <h1>ソフトクリーム巻き</h1>
+      <p id="message">
+        スマホを前後左右に傾けて、コーンで円を描くように動かしてください。
+        上から垂れるクリームを巻き重ねて、折れるまでにどこまで高くできるか挑戦します。
+      </p>
+
+      <div id="tilt-view" hidden aria-hidden="true">
+        <div class="tilt-ring"></div>
+        <div id="tilt-dot"></div>
+      </div>
+
+      <label id="sensitivity-row" hidden>
+        操作の感度
+        <input id="sensitivity" type="range" min="10" max="28" step="1" value="18">
+        <span id="sensitivity-value">標準</span>
+      </label>
+
+      <button id="primary-button" type="button">ジャイロを許可する</button>
+      <button id="secondary-button" type="button" hidden>中心角度を決め直す</button>
+      <p class="note">遊びやすい角度でスマホを持ち、その角度を中心として登録します。</p>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
