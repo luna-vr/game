@@ -311,218 +311,366 @@
     ctx.closePath();
   }
 
-  function drawBackground() {
+  function drawBackground(centerX, groundY) {
     const gradient = ctx.createLinearGradient(0, 0, 0, viewH);
     gradient.addColorStop(0, "#fff8ec");
-    gradient.addColorStop(0.58, "#ffe9c9");
-    gradient.addColorStop(1, "#ffd9ad");
+    gradient.addColorStop(0.48, "#ffe9c9");
+    gradient.addColorStop(1, "#f7c98b");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, viewW, viewH);
 
-    ctx.fillStyle = "rgba(255,255,255,.42)";
-    for (let i = 0; i < 7; i++) {
-      const x = (i * 173 + 41) % Math.max(viewW, 1);
-      const y = 120 + ((i * 211) % Math.max(viewH - 180, 1));
+    // 斜め上から見た作業台。奥行きが分かる大きな楕円の天板にする。
+    ctx.save();
+    ctx.shadowColor = "rgba(112,63,20,.22)";
+    ctx.shadowBlur = 34;
+    ctx.shadowOffsetY = 18;
+    ctx.beginPath();
+    ctx.ellipse(centerX, groundY + viewH * 0.075, viewW * 0.58, viewH * 0.19, 0, 0, TAU);
+    ctx.fillStyle = "#fff1d6";
+    ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.ellipse(centerX, groundY + viewH * 0.062, viewW * 0.54, viewH * 0.17, 0, 0, TAU);
+    ctx.fillStyle = "#ffedcb";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(217,119,6,.28)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // 天板の奥行きを示す同心楕円
+    for (let i = 1; i <= 3; i++) {
       ctx.beginPath();
-      ctx.arc(x, y, 24 + (i % 3) * 13, 0, TAU);
-      ctx.fill();
+      ctx.ellipse(
+        centerX,
+        groundY + viewH * 0.062,
+        viewW * (0.54 - i * 0.105),
+        viewH * (0.17 - i * 0.033),
+        0, 0, TAU
+      );
+      ctx.strokeStyle = "rgba(217,119,6,.13)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
     }
   }
 
   function drawMachine(nozzleX, nozzleY) {
-    const machineW = Math.min(viewW * 0.72, 360);
-    const machineH = 92;
+    const machineW = Math.min(viewW * 0.76, 380);
+    const machineH = 86;
+    const depth = 30;
     const x = nozzleX - machineW / 2;
-    const y = Math.max(54, nozzleY - machineH - 28);
+    const y = Math.max(48, nozzleY - machineH - 42);
 
+    // 機械の上面と側面を描き、奥に置かれた立体物として見せる。
     ctx.save();
-    ctx.shadowColor = "rgba(112,63,20,.18)";
+    ctx.shadowColor = "rgba(112,63,20,.2)";
     ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 10;
-    roundedRect(x, y, machineW, machineH, 26);
+    ctx.shadowOffsetY = 12;
+    ctx.beginPath();
+    ctx.moveTo(x + depth, y - depth * 0.55);
+    ctx.lineTo(x + machineW + depth, y - depth * 0.55);
+    ctx.lineTo(x + machineW, y);
+    ctx.lineTo(x, y);
+    ctx.closePath();
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(x + machineW, y);
+    ctx.lineTo(x + machineW + depth, y - depth * 0.55);
+    ctx.lineTo(x + machineW + depth, y + machineH - depth * 0.55);
+    ctx.lineTo(x + machineW, y + machineH);
+    ctx.closePath();
+    ctx.fillStyle = "#dbe4ee";
+    ctx.fill();
+
+    roundedRect(x, y, machineW, machineH, 24);
     ctx.fillStyle = "#f8fafc";
     ctx.fill();
     ctx.restore();
 
-    roundedRect(x + 18, y + 18, machineW - 36, 34, 17);
+    roundedRect(x + 18, y + 16, machineW - 36, 34, 17);
     ctx.fillStyle = "#fde68a";
     ctx.fill();
-
     ctx.fillStyle = "#92400e";
     ctx.font = "800 15px system-ui, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("SOFT SERVE", nozzleX, y + 40);
+    ctx.fillText("SOFT SERVE", nozzleX, y + 38);
 
-    ctx.fillStyle = "#cbd5e1";
+    // ノズルは円筒として描く。
+    const nozzleTopY = y + machineH - 2;
+    const nozzleGradient = ctx.createLinearGradient(nozzleX - 30, 0, nozzleX + 30, 0);
+    nozzleGradient.addColorStop(0, "#94a3b8");
+    nozzleGradient.addColorStop(0.42, "#f1f5f9");
+    nozzleGradient.addColorStop(1, "#64748b");
     ctx.beginPath();
-    ctx.moveTo(nozzleX - 28, y + machineH - 4);
-    ctx.lineTo(nozzleX + 28, y + machineH - 4);
-    ctx.lineTo(nozzleX + 13, nozzleY);
-    ctx.lineTo(nozzleX - 13, nozzleY);
+    ctx.moveTo(nozzleX - 30, nozzleTopY);
+    ctx.lineTo(nozzleX + 30, nozzleTopY);
+    ctx.lineTo(nozzleX + 17, nozzleY);
+    ctx.lineTo(nozzleX - 17, nozzleY);
     ctx.closePath();
+    ctx.fillStyle = nozzleGradient;
     ctx.fill();
-
-    ctx.fillStyle = "#94a3b8";
-    roundedRect(nozzleX - 16, nozzleY - 8, 32, 12, 5);
+    ctx.beginPath();
+    ctx.ellipse(nozzleX, nozzleY, 17, 6, 0, 0, TAU);
+    ctx.fillStyle = "#475569";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(nozzleX, nozzleY - 1, 11, 3.5, 0, 0, TAU);
+    ctx.fillStyle = "#fffbeb";
     ctx.fill();
   }
 
-  function drawCone(cx, cy, scale) {
-    const w = 104 * scale;
-    const h = 150 * scale;
+  function drawCone(cx, cy, scale, depthScale) {
+    const w = 118 * scale * depthScale;
+    const h = 118 * scale * depthScale;
+    const rimY = 20 * scale * depthScale;
+
+    // コーン本体。上面の開口が見えるよう、口を深い楕円にする。
     ctx.save();
     ctx.translate(cx, cy);
-
     ctx.beginPath();
     ctx.moveTo(-w / 2, 0);
-    ctx.lineTo(w / 2, 0);
-    ctx.lineTo(8 * scale, h);
-    ctx.quadraticCurveTo(0, h + 12 * scale, -8 * scale, h);
+    ctx.quadraticCurveTo(-w * 0.34, h * 0.58, -7 * scale, h);
+    ctx.quadraticCurveTo(0, h + 13 * scale, 7 * scale, h);
+    ctx.quadraticCurveTo(w * 0.34, h * 0.58, w / 2, 0);
+    ctx.quadraticCurveTo(0, rimY * 1.55, -w / 2, 0);
     ctx.closePath();
     const gradient = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-    gradient.addColorStop(0, "#b45309");
-    gradient.addColorStop(0.45, "#f59e0b");
+    gradient.addColorStop(0, "#92400e");
+    gradient.addColorStop(0.34, "#d97706");
+    gradient.addColorStop(0.58, "#fbbf24");
     gradient.addColorStop(1, "#92400e");
     ctx.fillStyle = gradient;
     ctx.fill();
-
     ctx.clip();
-    ctx.strokeStyle = "rgba(120,53,15,.42)";
+    ctx.strokeStyle = "rgba(120,53,15,.45)";
     ctx.lineWidth = Math.max(2, 4 * scale);
-    for (let i = -5; i <= 5; i++) {
+    for (let i = -6; i <= 6; i++) {
       ctx.beginPath();
-      ctx.moveTo(i * 22 * scale, -8);
-      ctx.lineTo(i * 22 * scale + 58 * scale, h + 8);
+      ctx.moveTo(i * 22 * scale, -10);
+      ctx.lineTo(i * 22 * scale + 54 * scale, h + 12);
       ctx.stroke();
       ctx.beginPath();
-      ctx.moveTo(i * 22 * scale, -8);
-      ctx.lineTo(i * 22 * scale - 58 * scale, h + 8);
+      ctx.moveTo(i * 22 * scale, -10);
+      ctx.lineTo(i * 22 * scale - 54 * scale, h + 12);
       ctx.stroke();
     }
     ctx.restore();
 
+    // 開口部と内側
     ctx.beginPath();
-    ctx.ellipse(cx, cy, w / 2, 15 * scale, 0, 0, TAU);
-    ctx.fillStyle = "#fbbf24";
+    ctx.ellipse(cx, cy, w / 2, rimY, 0, 0, TAU);
+    ctx.fillStyle = "#f59e0b";
     ctx.fill();
-    ctx.strokeStyle = "#b45309";
+    ctx.strokeStyle = "#92400e";
+    ctx.lineWidth = Math.max(2, 3 * scale);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 1 * scale, w * 0.42, rimY * 0.72, 0, 0, TAU);
+    ctx.fillStyle = "#78350f";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 2 * scale, w * 0.42, rimY * 0.58, 0, 0, Math.PI);
+    ctx.strokeStyle = "rgba(255,255,255,.35)";
     ctx.lineWidth = Math.max(2, 3 * scale);
     ctx.stroke();
   }
 
+  function creamPoint(baseX, baseY, scale, towerPx, t, angle, breakProgress) {
+    const curve = t * t;
+    let centerX = baseX + game.lean.x * 96 * scale * curve;
+    let centerY = baseY - t * towerPx + game.lean.y * 42 * scale * curve;
+    if (breakProgress > 0 && t > 0.42) {
+      const fall = (t - 0.42) / 0.58;
+      centerX += game.breakDirection * breakProgress * breakProgress * 190 * scale * fall;
+      centerY += breakProgress * breakProgress * 220 * scale * fall;
+    }
+    const radius = 62 * scale * lerp(1, 0.3, Math.pow(t, 0.82));
+    return {
+      x: centerX + Math.cos(angle) * radius,
+      // 斜め上視点なので、円周の前後は縦方向へ圧縮して投影する。
+      y: centerY + Math.sin(angle) * radius * 0.42,
+      centerX,
+      centerY,
+      radius,
+      depth: Math.sin(angle),
+    };
+  }
+
   function drawCream(baseX, baseY, scale, towerPx) {
-    const layers = Math.max(3, Math.min(64, Math.round(game.heightCm / 2.2)));
     const breakProgress = game.state === "broken"
       ? clamp((performance.now() - game.breakAt) / 900, 0, 1)
       : 0;
+    const turns = clamp(2.2 + game.heightCm / 18, 2.2, 8.5);
+    const segments = Math.round(turns * 42);
+    const tube = clamp(25 * scale * (1 - game.heightCm / 420), 13 * scale, 25 * scale);
 
-    for (let i = 0; i < layers; i++) {
-      const t = layers === 1 ? 0 : i / (layers - 1);
-      const y = baseY - t * towerPx;
-      const curve = t * t;
-      let x = baseX + game.lean.x * 92 * scale * curve;
-      let depthOffset = game.lean.y * 34 * scale * curve;
-
-      if (breakProgress > 0 && t > 0.42) {
-        const fall = (t - 0.42) / 0.58;
-        x += game.breakDirection * breakProgress * breakProgress * 190 * scale * fall;
-        depthOffset += breakProgress * breakProgress * 210 * scale * fall;
-      }
-
-      const taper = lerp(1, 0.34, Math.pow(t, 0.82));
-      const swirl = 1 + Math.sin(i * 1.65) * 0.075;
-      const w = 118 * scale * taper * swirl;
-      const h = Math.max(13 * scale, (towerPx / layers) * 1.55);
-
-      ctx.save();
-      ctx.translate(x, y + depthOffset);
-      ctx.rotate(game.lean.x * 0.16 * t + (breakProgress > 0 && t > 0.42 ? game.breakDirection * breakProgress * 0.75 : 0));
+    // まず塔の芯を描き、螺旋チューブの隙間から背景が見えないようにする。
+    const coreSteps = 28;
+    for (let i = 0; i <= coreSteps; i++) {
+      const t = i / coreSteps;
+      const p = creamPoint(baseX, baseY, scale, towerPx, t, 0, breakProgress);
       ctx.beginPath();
-      ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, TAU);
-      const gradient = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-      gradient.addColorStop(0, "#fde68a");
-      gradient.addColorStop(0.35, "#fffbeb");
-      gradient.addColorStop(0.72, "#ffffff");
-      gradient.addColorStop(1, "#fcd34d");
-      ctx.fillStyle = gradient;
+      ctx.ellipse(p.centerX, p.centerY, p.radius * 0.92, p.radius * 0.42, 0, 0, TAU);
+      ctx.fillStyle = i % 2 ? "#fff7d6" : "#ffedb8";
       ctx.fill();
-      ctx.strokeStyle = "rgba(217,119,6,.22)";
-      ctx.lineWidth = Math.max(1, 2 * scale);
+    }
+
+    // 螺旋を短いチューブ片として描く。奥側を先、手前側を後に描くことで巻きの前後関係を出す。
+    const pieces = [];
+    for (let i = 0; i < segments; i++) {
+      const t0 = i / segments;
+      const t1 = (i + 1) / segments;
+      const a0 = -Math.PI / 2 + t0 * turns * TAU;
+      const a1 = -Math.PI / 2 + t1 * turns * TAU;
+      const p0 = creamPoint(baseX, baseY, scale, towerPx, t0, a0, breakProgress);
+      const p1 = creamPoint(baseX, baseY, scale, towerPx, t1, a1, breakProgress);
+      pieces.push({ p0, p1, depth: (p0.depth + p1.depth) / 2, t: t0 });
+    }
+    pieces.sort((a, b) => a.depth - b.depth);
+
+    for (const piece of pieces) {
+      const front = clamp((piece.depth + 1) / 2, 0, 1);
+      const width = tube * lerp(0.72, 1.12, front) * lerp(1, 0.62, piece.t);
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = front > 0.62 ? "#fffdf2" : front > 0.35 ? "#fff3c4" : "#f7d98b";
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(piece.p0.x, piece.p0.y);
+      ctx.lineTo(piece.p1.x, piece.p1.y);
       ctx.stroke();
 
-      ctx.beginPath();
-      ctx.ellipse(-w * 0.14, -h * 0.13, w * 0.28, h * 0.2, -0.18, Math.PI * 1.05, Math.PI * 1.82);
-      ctx.strokeStyle = "rgba(255,255,255,.9)";
-      ctx.lineWidth = Math.max(2, 4 * scale);
-      ctx.stroke();
+      if (front > 0.45) {
+        ctx.strokeStyle = "rgba(255,255,255,.88)";
+        ctx.lineWidth = Math.max(2, width * 0.28);
+        ctx.beginPath();
+        ctx.moveTo(piece.p0.x - width * 0.12, piece.p0.y - width * 0.24);
+        ctx.lineTo(piece.p1.x - width * 0.12, piece.p1.y - width * 0.24);
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
-    // 先端の小さな巻き
-    const topX = baseX + game.lean.x * 92 * scale;
-    const topY = baseY - towerPx + game.lean.y * 34 * scale;
+    const topCenter = creamPoint(baseX, baseY, scale, towerPx, 1, 0, breakProgress);
+    const topAngle = -Math.PI / 2 + turns * TAU;
+    const top = creamPoint(baseX, baseY, scale, towerPx, 1, topAngle, breakProgress);
+
     if (game.state !== "broken") {
+      // 上面が見える先端の巻き
       ctx.beginPath();
-      ctx.moveTo(topX - 17 * scale, topY + 4 * scale);
-      ctx.quadraticCurveTo(topX - 4 * scale, topY - 34 * scale, topX + 20 * scale, topY - 25 * scale);
-      ctx.quadraticCurveTo(topX + 5 * scale, topY - 10 * scale, topX + 17 * scale, topY + 5 * scale);
+      ctx.ellipse(topCenter.centerX, topCenter.centerY - 8 * scale, 25 * scale, 11 * scale, -0.18, 0, TAU);
+      ctx.fillStyle = "#fffdf2";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(217,119,6,.3)";
+      ctx.lineWidth = Math.max(1.5, 2 * scale);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(topCenter.centerX - 12 * scale, topCenter.centerY - 8 * scale);
+      ctx.quadraticCurveTo(
+        topCenter.centerX + 2 * scale,
+        topCenter.centerY - 42 * scale,
+        topCenter.centerX + 24 * scale,
+        topCenter.centerY - 30 * scale
+      );
+      ctx.quadraticCurveTo(
+        topCenter.centerX + 8 * scale,
+        topCenter.centerY - 16 * scale,
+        topCenter.centerX + 15 * scale,
+        topCenter.centerY - 4 * scale
+      );
       ctx.closePath();
       ctx.fillStyle = "#fffbeb";
       ctx.fill();
-      ctx.strokeStyle = "rgba(217,119,6,.25)";
       ctx.stroke();
     }
-    return { x: topX, y: topY - 12 * scale };
+    return { x: top.x, y: top.y - tube * 0.25 };
   }
 
   function drawGuide(centerX, centerY, radiusX, radiusY) {
     ctx.save();
-    ctx.setLineDash([8, 9]);
-    ctx.strokeStyle = "rgba(217,119,6,.48)";
+    ctx.setLineDash([9, 9]);
+    ctx.strokeStyle = "rgba(180,83,9,.55)";
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.ellipse(centerX, centerY, radiusX, radiusY, 0, 0, TAU);
     ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "rgba(255,255,255,.55)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(centerX, centerY - 2, radiusX, radiusY, 0, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShadow(coneX, coneY, scale, towerPx) {
+    const shadowX = coneX + 34 * scale + game.lean.x * 54 * scale;
+    const shadowY = coneY + 126 * scale;
+    ctx.save();
+    ctx.fillStyle = "rgba(120,53,15,.2)";
+    ctx.beginPath();
+    ctx.ellipse(shadowX, shadowY, 82 * scale, 22 * scale, -0.08, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = "rgba(120,53,15,.13)";
+    ctx.beginPath();
+    ctx.ellipse(
+      shadowX + game.lean.x * towerPx * 0.12,
+      shadowY - 8 * scale,
+      (58 + towerPx * 0.08) * scale,
+      17 * scale,
+      -0.08, 0, TAU
+    );
+    ctx.fill();
     ctx.restore();
   }
 
   function draw() {
-    drawBackground();
-
     const centerX = viewW / 2;
-    const nozzleY = Math.max(176, viewH * 0.24);
-    const guideY = viewH * 0.78;
-    const radiusX = Math.min(viewW * 0.31, 150);
-    const radiusY = Math.min(viewH * 0.055, 48);
+    const nozzleY = Math.max(188, viewH * 0.255);
+    const guideY = viewH * 0.735;
+    const radiusX = Math.min(viewW * 0.32, 158);
+    const radiusY = Math.min(viewH * 0.075, 62);
 
+    drawBackground(centerX, guideY);
     drawGuide(centerX, guideY, radiusX * 0.68, radiusY * 0.68);
     drawMachine(centerX, nozzleY);
 
-    const heightScale = clamp(1 - game.heightCm / 260, 0.48, 1);
+    const heightScale = clamp(1 - game.heightCm / 280, 0.52, 1);
+    const depthScale = lerp(0.88, 1.13, clamp((game.cone.y + 1) / 2, 0, 1));
     const scale = Math.min(viewW / 430, 1.08) * heightScale;
     const coneX = centerX + game.cone.x * radiusX;
     const coneY = guideY + game.cone.y * radiusY;
-    const towerPx = clamp(34 + game.heightCm * 2.25 * heightScale, 34, viewH * 0.46);
-    const creamBaseY = coneY - 8 * scale;
+    const towerPx = clamp(42 + game.heightCm * 2.05 * heightScale, 42, viewH * 0.43);
+    const creamBaseY = coneY - 4 * scale;
 
-    const top = drawCream(coneX, creamBaseY, scale, towerPx);
-    drawCone(coneX, coneY, scale);
+    drawShadow(coneX, coneY, scale * depthScale, towerPx);
+    // 奥側のコーン口を先に描き、クリームの根元で自然に隠れるようにする。
+    drawCone(coneX, coneY, scale, depthScale);
+    const top = drawCream(coneX, creamBaseY, scale * depthScale, towerPx);
 
     if (game.state === "playing" || game.state === "calibration") {
       ctx.save();
       ctx.strokeStyle = "#fffbeb";
-      ctx.lineWidth = Math.max(13, 20 * scale);
+      ctx.lineWidth = Math.max(14, 21 * scale);
       ctx.lineCap = "round";
-      ctx.shadowColor = "rgba(217,119,6,.25)";
+      ctx.shadowColor = "rgba(217,119,6,.28)";
       ctx.shadowBlur = 8;
       ctx.beginPath();
-      ctx.moveTo(centerX, nozzleY + 4);
+      ctx.moveTo(centerX, nozzleY + 3);
       ctx.quadraticCurveTo(
         centerX + Math.sin(performance.now() / 180) * 4,
         (nozzleY + top.y) / 2,
         top.x,
         top.y
       );
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.9)";
+      ctx.lineWidth = Math.max(4, 6 * scale);
+      ctx.beginPath();
+      ctx.moveTo(centerX - 5 * scale, nozzleY + 5);
+      ctx.quadraticCurveTo(centerX - 5 * scale, (nozzleY + top.y) / 2, top.x - 5 * scale, top.y);
       ctx.stroke();
       ctx.restore();
     }
