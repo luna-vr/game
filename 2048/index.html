@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2048</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a class="back" href="../" aria-label="ゲーム置き場へ戻る">← ゲーム置き場</a>
+      <div class="title-row">
+        <h1>2048</h1>
+        <section class="scores" aria-label="スコア">
+          <div class="score-box"><span>スコア</span><strong id="scoreValue">0</strong></div>
+          <div class="score-box"><span>ベスト</span><strong id="bestValue">0</strong></div>
+        </section>
+      </div>
+      <p class="lead">スワイプ（または矢印キー／WASD）でタイルを動かし、同じ数字を合体させて2048を目指そう。</p>
+    </header>
+
+    <nav class="controls" aria-label="操作">
+      <button id="undoButton" type="button">↩ 1手戻す</button>
+      <button id="restartButton" type="button">最初から</button>
+    </nav>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section class="board-wrap">
+      <div id="board" class="board" aria-label="2048盤面"></div>
+      <div id="overlay" class="overlay" hidden>
+        <p id="overlayTitle" class="overlay-title"></p>
+        <p id="overlayText" class="overlay-text"></p>
+        <div class="overlay-actions">
+          <button id="continueButton" type="button" hidden>このまま続ける</button>
+          <button id="overlayRestartButton" type="button">もう一度遊ぶ</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="hint">途中盤面とベストスコアはこのブラウザに自動保存されます。</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
