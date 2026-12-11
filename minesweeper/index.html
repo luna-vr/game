@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>マインスイーパー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>💣 マインスイーパー</h1>
+    <p class="lead">地雷を避けて、すべてのマスを開けよう。数字は周りの地雷の数です。</p>
+
+    <section class="panel" aria-label="ゲーム設定">
+      <div class="difficulty" role="group" aria-label="難易度">
+        <button type="button" data-difficulty="beginner">初級<br><small>9×9・地雷10</small></button>
+        <button type="button" data-difficulty="intermediate">中級<br><small>16×16・地雷40</small></button>
+        <button type="button" data-difficulty="advanced">上級<br><small>30×16・地雷99</small></button>
+      </div>
+
+      <div class="status" aria-live="polite">
+        <div><span>残り地雷</span><strong id="remaining">10</strong></div>
+        <div><span>タイム</span><strong id="timer">0:00</strong></div>
+        <div><span>ベスト</span><strong id="best">--:--</strong></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="flag-mode" aria-pressed="false">🚩 旗モード：OFF</button>
+        <button type="button" id="new-game">最初から</button>
+      </div>
+      <p class="hint">旗は長押し／右クリックでも置けます。開いた数字をタップすると、周りの旗が数字と合っていれば残りを開けます。</p>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="board-wrap" aria-label="盤面">
+      <div id="board" class="board"></div>
+    </section>
+
+    <p class="back"><a href="../">← ゲーム置き場へ戻る</a></p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
