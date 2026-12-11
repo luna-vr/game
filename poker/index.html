@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ドローポーカー | るなさんのゲーム置き場</title>
+  <meta name="description" content="CPU3人と遊べる5枚交換ドローポーカー。ゲーム内チップのみで、課金・換金はありません。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="../">← ゲーム置き場</a>
+      <div>
+        <h1>ドローポーカー</h1>
+        <p>CPU3人と対戦する5枚交換ポーカー</p>
+      </div>
+      <button id="helpButton" class="small-button" type="button">役一覧</button>
+    </header>
+
+    <section class="statusbar" aria-label="ゲーム状況">
+      <div><span>あなたのチップ</span><strong id="playerChips">1,000</strong></div>
+      <div><span>ポット</span><strong id="pot">0</strong></div>
+      <div><span>現在のベット</span><strong id="currentBet">0</strong></div>
+      <div><span>戦績</span><strong id="record">0勝 / 0戦</strong></div>
+    </section>
+
+    <section class="table" aria-label="ポーカーテーブル">
+      <div id="cpuSeats" class="cpu-seats"></div>
+
+      <div class="center-info">
+        <p id="phaseLabel" class="phase-label">新しいゲームを始めましょう</p>
+        <p id="message" class="message" role="status" aria-live="polite">アンティ10チップで配札します。</p>
+        <div id="potChips" class="pot-chips" aria-hidden="true"></div>
+      </div>
+
+      <section class="player-area" aria-label="あなたの手札">
+        <div class="player-heading">
+          <strong>あなた</strong>
+          <span id="playerState">待機中</span>
+          <span id="playerHandName" class="hand-name"></span>
+        </div>
+        <div id="playerCards" class="player-cards"></div>
+        <p id="drawHint" class="draw-hint" hidden>交換したいカードをタップして選んでください。</p>
+      </section>
+    </section>
+
+    <section class="controls" aria-label="操作">
+      <div id="mainControls" class="button-row"></div>
+      <div id="raiseControls" class="button-row raise-controls" hidden>
+        <span>レイズ額</span>
+        <button type="button" data-raise="20">+20</button>
+        <button type="button" data-raise="50">+50</button>
+        <button type="button" data-raise="100">+100</button>
+      </div>
+      <button id="refillButton" class="refill" type="button" hidden>チップを1,000補充する</button>
+      <p class="note">チップはゲーム内だけのものです。課金・換金・景品交換はありません。残高はこのブラウザに保存されます。</p>
+    </section>
+
+    <section class="log-panel">
+      <h2>進行ログ</h2>
+      <ol id="log" aria-live="polite"></ol>
+    </section>
+  </main>
+
+  <dialog id="helpDialog">
+    <div class="dialog-head">
+      <h2>役の強さ</h2>
+      <button id="closeHelp" type="button" aria-label="閉じる">×</button>
+    </div>
+    <ol class="hand-list">
+      <li>ロイヤルストレートフラッシュ</li>
+      <li>ストレートフラッシュ</li>
+      <li>フォーカード</li>
+      <li>フルハウス</li>
+      <li>フラッシュ</li>
+      <li>ストレート</li>
+      <li>スリーカード</li>
+      <li>ツーペア</li>
+      <li>ワンペア</li>
+      <li>ハイカード</li>
+    </ol>
+    <p>同じ役同士は、役を作るカードの強さ、次にキッカー（残りのカード）の強さで比べます。Aは通常もっとも強く、A・2・3・4・5のストレートでは一番弱いカードとして扱います。</p>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
