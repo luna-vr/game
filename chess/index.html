@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f241d">
+  <title>チェス</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">CHESS</p>
+      <h1>チェス</h1>
+      <p>CPU対戦も2人対戦もできる、ブラウザで遊べるチェスです。</p>
+    </header>
+
+    <section class="panel controls" aria-label="対局設定">
+      <label>
+        対戦相手
+        <select id="modeSelect">
+          <option value="cpu">CPU対戦</option>
+          <option value="two">2人対戦</option>
+        </select>
+      </label>
+      <label>
+        あなたの色
+        <select id="colorSelect">
+          <option value="w">白（先手）</option>
+          <option value="b">黒（後手）</option>
+        </select>
+      </label>
+      <label>
+        CPUの強さ
+        <select id="difficultySelect">
+          <option value="easy">やさしい</option>
+          <option value="normal" selected>ふつう</option>
+          <option value="hard">つよい</option>
+        </select>
+      </label>
+      <div class="button-row">
+        <button id="newGameButton" type="button" class="primary">最初から</button>
+        <button id="undoButton" type="button">待った</button>
+        <button id="flipButton" type="button">盤面反転</button>
+      </div>
+      <p class="note">対戦相手・色を変えると新しい対局になります。途中経過はこのブラウザに自動保存されます。</p>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-wrap">
+        <div class="captured-row">
+          <span id="topCapturedLabel">取った駒</span>
+          <span id="topCaptured" class="captured" aria-label="取った駒"></span>
+          <span id="materialScore" class="material"></span>
+        </div>
+        <div id="board" class="board" role="grid" aria-label="チェス盤"></div>
+        <div class="captured-row">
+          <span id="bottomCapturedLabel">取った駒</span>
+          <span id="bottomCaptured" class="captured" aria-label="取った駒"></span>
+        </div>
+      </div>
+
+      <aside class="panel side">
+        <div id="status" class="status" role="status" aria-live="polite">白の番です</div>
+        <div id="subStatus" class="sub-status">駒を選んで、光ったマスをタップしてください。</div>
+        <h2>棋譜</h2>
+        <ol id="moveList" class="move-list"></ol>
+        <details>
+          <summary>ルールメモ</summary>
+          <ul>
+            <li>キャスリング、アンパッサン、ポーン昇格に対応しています。</li>
+            <li>チェックを回避できない手は指せません。</li>
+            <li>CPU対戦で「待った」を押すと、自分の手番まで戻ります。</li>
+          </ul>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <div id="promotionModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+      <h2 id="promotionTitle">昇格する駒を選んでください</h2>
+      <div id="promotionChoices" class="promotion-choices"></div>
+      <button id="promotionCancel" type="button">キャンセル</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
